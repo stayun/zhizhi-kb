@@ -1,0 +1,10 @@
+# 资料库（法律文件）不随仓库分发，自行放入 docs/、demo/md/
+docs/
+demo/
+dist/
+reports/
+*.pyc
+__pycache__/
+.venv/
+*.zip
+.DS_Store

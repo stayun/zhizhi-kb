@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>执法指引知识库</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <h1 class="site-title">执法指引知识库</h1>
+    <p id="subtitle" class="subtitle">正在加载数据…</p>
+  </div>
+</header>
+
+<main class="wrap main">
+  <section id="viewHome" class="view-home">
+    <div class="search-panel">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" autocomplete="off" spellcheck="false" autofocus placeholder="输入关键词、条号或一句话，如：精神病肇事肇祸、第16条" aria-label="搜索执法指引">
+        <button id="searchBtn" class="btn btn-primary" type="button">搜索</button>
+      </div>
+      <div class="filters" role="group" aria-label="筛选条件">
+        <label class="filter"><span class="filter-label">状态</span>
+          <select id="filterStatus">
+            <option value="">全部状态</option>
+            <option value="valid">有效</option>
+            <option value="repealed">已废止</option>
+            <option value="revised">已修改</option>
+            <option value="pending">尚未生效</option>
+          </select>
+        </label>
+        <label class="filter"><span class="filter-label">类别</span>
+          <select id="filterCategory">
+            <option value="">全部类别</option>
+          </select>
+        </label>
+        <label class="filter"><span class="filter-label">年份</span>
+          <select id="filterYear">
+            <option value="">全部年份</option>
+          </select>
+        </label>
+        <button id="clearFilters" class="btn btn-ghost" type="button">清空筛选</button>
+      </div>
+    </div>
+
+    <section id="overview" class="overview" aria-label="命中内容概述" hidden></section>
+
+    <div id="resultCount" class="result-count" aria-live="polite"></div>
+
+    <div id="guide" class="guide">
+      <div class="guide-card">
+        <h2 class="guide-title">检索说明</h2>
+        <ul class="guide-list">
+          <li><strong>搜关键词：</strong>输入词语（如“精神病肇事肇祸”“正当防卫”），同时匹配标题和正文；多个词用空格隔开，表示都要出现。</li>
+          <li><strong>搜条文：</strong>输入“第16条”或“第十六条”均可；结果里点“命中 第16条”可直接定位到原文该条并高亮。</li>
+          <li><strong>筛选：</strong>可按状态、类别、年份缩小范围；已废止文件以灰色标注，点开可看废止依据和来源文件。</li>
+        </ul>
+        <p class="guide-stats" id="guideStats"></p>
+      </div>
+    </div>
+
+    <div id="results" class="results"></div>
+  </section>
+
+  <section id="viewDoc" class="view-doc" hidden>
+    <div class="doc-toolbar">
+      <button id="backBtn" class="btn btn-back" type="button">← 返回搜索结果</button>
+    </div>
+    <article class="doc">
+      <div id="docBanner" class="banner" hidden></div>
+      <h2 id="docTitle" class="doc-title"></h2>
+      <div id="docMeta" class="doc-meta"></div>
+      <div id="docBody" class="doc-body"></div>
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p id="footer" class="footer-text"></p>
+  </div>
+</footer>
+
+<script src="data/kb-meta.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+语义检索模型与运行时（本地静态资源，无外网请求）
+- 模型：BAAI/bge-small-zh-v1.5（Xenova/bge-small-zh-v1.5 ONNX int8 量化版 onnx/model_quantized.onnx）
+  来源：https://hf-mirror.com/Xenova/bge-small-zh-v1.5 （上游 huggingface.co/Xenova/bge-small-zh-v1.5）
+  sha256(model.onnx)：15b717c382bcb518ba457b93ea6850ede7f4f1cd8937454aa06972366cd19bcc
+  sha256(vocab.txt)：45bbac6b341c319adc98a532532882e91a9cefc0329aa57bac9ae761c27b291c
+- ONNX Runtime Web 1.31.1（MIT）：src/template-intranet/vendor/ort/ 下 ort.wasm.min.js、ort-wasm-simd-threaded.mjs、ort-wasm-simd-threaded.wasm
+
+重建语义向量索引：python3 src/build.py 会自动调用 .venv/bin/python src/semantic_index.py；
+如 .venv 缺失：python3.12 -m venv .venv && .venv/bin/pip install -r src/requirements-semantic.txt。
+只构建关键词数据可加 --no-semantic。

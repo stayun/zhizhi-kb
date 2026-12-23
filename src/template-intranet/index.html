@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="kb-version" content="1.6.1212">
+<title>执法指引知识库</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css?v=1.6.1212.1">
+</head>
+<body>
+<div id="searchScreen">
+<header class="site-header">
+  <div class="wrap header-inner">
+    <h1 class="site-title">执法指引知识库</h1>
+    <p id="subtitle" class="subtitle">正在加载数据…</p>
+    <nav class="site-nav" aria-label="页面导航">
+      <a class="nav-link" href="manage.html">数据管理</a>
+      <a class="nav-link" href="manage.html#admin">管理员入口</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap main">
+  <section id="viewHome" class="view-home">
+    <div class="search-panel">
+      <div class="search-row">
+        <input id="searchInput" class="search-input" type="search" autocomplete="off" spellcheck="false" autofocus placeholder="输入关键词、条号或一句话，如：精神病肇事肇祸、第16条" aria-label="搜索执法指引">
+        <button id="searchBtn" class="btn btn-primary" type="button">搜索</button>
+        <a id="qaLink" class="btn btn-ghost btn-qa" target="_blank" rel="noopener noreferrer" hidden>去创空间问答 ↗</a>
+      </div>
+      <div class="filters" role="group" aria-label="筛选条件">
+        <label class="filter"><span class="filter-label">状态</span>
+          <select id="filterStatus">
+            <option value="">全部状态</option>
+            <option value="valid">有效</option>
+            <option value="repealed">已废止</option>
+            <option value="revised">已修改</option>
+            <option value="pending">尚未生效</option>
+          </select>
+        </label>
+        <label class="filter"><span class="filter-label">类别</span>
+          <select id="filterCategory">
+            <option value="">全部类别</option>
+          </select>
+        </label>
+        <label class="filter"><span class="filter-label">年份</span>
+          <select id="filterYear">
+            <option value="">全部年份</option>
+          </select>
+        </label>
+        <button id="clearFilters" class="btn btn-ghost" type="button">清空筛选</button>
+        <label id="semControl" class="sem-toggle" title="按语义补充召回相关条文（仅 http 打开时可用；关闭后仅关键词检索）" hidden><input id="semToggle" type="checkbox" checked> 语义补充</label>
+      </div>
+    </div>
+
+    <section id="overview" class="overview" aria-label="命中内容概述" hidden></section>
+
+    <div id="resultCount" class="result-count" aria-live="polite"></div>
+    <div id="semanticNote" class="semantic-note" role="status" hidden></div>
+
+    <section id="aiSummary" class="ai-summary" aria-label="AI 总结" hidden>
+      <div class="ai-summary-head">
+        <span class="ai-summary-title">AI 总结</span>
+        <span id="aiSummaryStatus" class="ai-summary-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="ai-summary-actions">
+        <button id="aiSummaryBtn" class="btn btn-primary btn-summary" type="button">生成 AI 总结</button>
+        <button id="aiSummaryStop" class="btn btn-ghost btn-summary" type="button" hidden>停止</button>
+      </div>
+      <div id="aiSummaryText" class="ai-summary-text" hidden></div>
+      <p class="ai-summary-note">由本机模型基于搜索结果生成，仅作检索辅助，请以法条原文为准</p>
+    </section>
+
+    <div id="guide" class="guide">
+      <div class="guide-card">
+        <h2 class="guide-title">检索说明</h2>
+        <ul class="guide-list">
+          <li><strong>搜关键词：</strong>输入词语（如“精神病肇事肇祸”“正当防卫”），同时匹配标题和正文；多个词用空格隔开，表示都要出现。</li>
+          <li><strong>搜条文：</strong>输入“第16条”或“第十六条”均可；结果里点“命中 第16条”可直接定位到原文该条并高亮。</li>
+          <li><strong>筛选：</strong>可按状态、类别、年份缩小范围；已废止文件以灰色标注，点开可看废止依据和来源文件。</li>
+        </ul>
+        <p class="guide-stats" id="guideStats"></p>
+      </div>
+    </div>
+
+    <div id="results" class="results"></div>
+  </section>
+
+  <section id="viewDoc" class="view-doc" hidden>
+    <div class="doc-toolbar">
+      <button id="backBtn" class="btn btn-back" type="button">← 返回搜索结果</button>
+    </div>
+    <article class="doc">
+      <div id="docBanner" class="banner" hidden></div>
+      <h2 id="docTitle" class="doc-title"></h2>
+      <div id="docMeta" class="doc-meta"></div>
+      <div id="docBody" class="doc-body"></div>
+    </article>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p id="footer" class="footer-text"></p>
+  </div>
+</footer>
+</div>
+
+<div id="manageScreen" hidden>
+<header class="site-header">
+  <div class="wrap header-inner manage-header">
+    <div class="header-title">
+      <h1 class="site-title">数据管理</h1>
+      <p class="subtitle">查看、导入与维护本机知识库数据 · 导入内容与记录只保存在本机浏览器</p>
+    </div>
+    <div class="header-actions">
+      <a id="navHome" class="btn btn-header" href="index.html">← 返回搜索</a>
+      <button id="adminEntryBtn" class="btn btn-header" type="button">管理员入口</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap main manage-main">
+  <div id="manageError" class="notice notice-error" role="alert" hidden></div>
+  <div id="dataSummary" class="data-summary" aria-live="polite">正在加载数据…</div>
+
+  <section id="adminPanel" class="manage-panel admin-panel" aria-label="管理员模式" hidden>
+    <div class="admin-head">
+      <h2 class="panel-title">管理员模式</h2>
+      <span id="adminStatus" class="admin-status" role="status" aria-live="polite"></span>
+      <button id="adminLogoutBtn" class="btn btn-ghost" type="button">退出管理员</button>
+    </div>
+    <h3 class="records-title">导入记录（<span id="recordCount">0</span> 条）</h3>
+    <div id="importRecords" class="import-records"></div>
+  </section>
+
+  <section class="manage-panel data-panel" aria-label="数据查看">
+    <h2 class="panel-title">数据查看</h2>
+    <div class="manage-layout">
+      <aside class="folder-pane">
+        <div id="folderList" class="folder-list" role="group" aria-label="按分类筛选"></div>
+        <div class="new-folder">
+          <label class="sr-only" for="newFolderName">新建分类名称</label>
+          <input id="newFolderName" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="新分类名称">
+          <button id="newFolderBtn" class="btn btn-ghost" type="button">新建分类</button>
+        </div>
+        <div id="newFolderStatus" class="new-folder-status" role="status" aria-live="polite"></div>
+      </aside>
+      <div class="file-pane">
+        <div class="file-head">
+          <h3 id="folderTitle" class="panel-title folder-title">全部</h3>
+          <input id="fileSearchInput" class="file-search" type="search" autocomplete="off" spellcheck="false" placeholder="按标题或文件名过滤" aria-label="按标题或文件名过滤">
+        </div>
+        <div id="fileBulkBar" class="file-bulk-bar" hidden>
+          <label class="bulk-select-all"><input id="selectAllFiles" type="checkbox" disabled> 全选</label>
+          <span id="selectedFileCount" class="bulk-count" aria-live="polite">已选 0 篇</span>
+          <button id="batchDeleteBtn" class="btn-batch-delete" type="button" disabled>批量删除</button>
+        </div>
+        <div id="fileListInfo" class="file-list-info" aria-live="polite"></div>
+        <div id="fileList" class="file-list"></div>
+        <button id="fileListMore" class="btn btn-ghost" type="button" hidden>显示更多</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="manage-panel import-panel" aria-label="导入新文件">
+    <h2 class="panel-title">导入新文件</h2>
+    <p class="panel-hint">支持 Markdown（.md / .markdown）、纯文本（.txt）、PDF、Word（.docx / .doc / .wps）、RTF、ODT、HTML、CSV、Excel（.xlsx）、PowerPoint（.pptx）、OFD 等格式，可一次选择多个文件，也可选择 .zip 压缩包（包内可含上述格式文档，支持任意子目录）。文件全部在本机浏览器内转换，不上传网络；导入内容与记录保存在本机浏览器，换电脑或换浏览器不共享。</p>
+    <div class="import-input-row">
+      <input id="importInput" type="file" multiple accept=".md,.markdown,.txt,.text,.pdf,.docx,.docm,.dotx,.doc,.dot,.wps,.wpt,.rtf,.odt,.html,.htm,.csv,.xlsx,.pptx,.ofd,.zip">
+    </div>
+    <div id="importPending" class="import-pending"></div>
+    <div class="import-actions">
+      <button id="importBtn" class="btn btn-primary" type="button" disabled>导入数据库</button>
+      <label class="import-overwrite" title="勾选后先清空当前资料库（含内置文档与导入记录），再导入本次内容；不勾选则与现有资料库合并并自动去重"><input id="importOverwrite" type="checkbox"> 覆盖更新（先清空原资料库再导入）</label>
+      <span class="import-hint">未勾选「覆盖更新」时与现有资料库合并并自动去重；导入完成后，返回搜索页刷新即可搜到新文件。</span>
+    </div>
+    <div id="importStatus" class="import-status" role="status" aria-live="polite"></div>
+  </section>
+
+  <p class="manage-note">说明：PDF、Office 等文件导入前全部在本机浏览器内转换，不上传网络；导入内容与导入记录保存在本机浏览器，换电脑或换浏览器不共享；管理员校验仅为页面入口级防护，不构成数据加密。请勿在公用电脑上使用管理员入口。</p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-text">执法指引知识库 · 数据管理页 · 文件转换与导入内容均在本机浏览器内处理、不上传网络；导入内容与记录保存在本机浏览器，换电脑或换浏览器不共享；管理员校验仅为页面入口级防护 · 版本 <span id="manageVersion"></span>。</p>
+  </div>
+</footer>
+
+<div id="adminLoginModal" class="modal-mask" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle" hidden>
+  <div class="modal">
+    <h2 id="adminLoginTitle" class="modal-title">管理员登录</h2>
+    <p class="modal-hint">管理员校验仅页面入口级防护，校验通过后可删除文件并查看导入记录。状态只保存在本页内存，刷新即退出。</p>
+    <label class="modal-label" for="adminPasswordInput">管理员密码</label>
+    <input id="adminPasswordInput" type="password" autocomplete="off" spellcheck="false">
+    <div id="adminLoginError" class="modal-error" role="alert"></div>
+    <div class="modal-actions">
+      <button id="adminLoginCancel" class="btn btn-ghost" type="button">取消</button>
+      <button id="adminLoginBtn" class="btn btn-primary" type="button">确定</button>
+    </div>
+  </div>
+</div>
+</div>
+<script src="data/kb-config.js?v=1.6.1212.1"></script>
+<script src="data/kb-meta.js?v=1.6.1212.1"></script>
+<script src="data/kb-manage.js?v=1.6.1212.1"></script>
+<script src="kb-store.js?v=1.6.1212.1"></script>
+<script src="kb-semantic.js?v=1.6.1212.1"></script>
+<script src="kb-summarize.js?v=1.6.1212.1"></script>
+<script src="app.js?v=1.6.1212.1"></script>
+<script>
+(function () {
+  if (!/[?&]manage=1(?:&|$)/.test(location.search)) return;
+  var search = document.getElementById('searchScreen');
+  var manage = document.getElementById('manageScreen');
+  if (search) search.hidden = true;
+  if (manage) manage.hidden = false;
+  document.title = '数据管理 - 执法指引知识库';
+  var css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = 'manage.css?v=1.6.1212.1';
+  document.head.appendChild(css);
+  var files = ['vendor/fflate.min.js?v=1.6.1212.1', 'vendor/pdfjs/pdf.js?v=1.6.1212.1', 'kb-convert-office.js?v=1.6.1212.1', 'kb-convert-pdf.js?v=1.6.1212.1', 'kb-convert.js?v=1.6.1212.1', 'manage.js?v=1.6.1212.1'];
+  var i = 0;
+  (function loadNext() {
+    if (i >= files.length) return;
+    var s = document.createElement('script');
+    s.src = files[i++];
+    s.onload = loadNext;
+    s.onerror = function () {
+      var box = document.getElementById('manageError');
+      if (box) {
+        box.textContent = '页面加载失败：无法加载 ' + s.getAttribute('src');
+        box.hidden = false;
+      }
+      document.documentElement.dataset.manageState = 'error';
+    };
+    document.body.appendChild(s);
+  })();
+})();
+</script>
+</body>
+</html>
